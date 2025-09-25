@@ -1,0 +1,31 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - rabbitnet
+
+  sender:
+    build: ./sender
+    depends_on:
+      - rabbitmq
+    networks:
+      - rabbitnet
+
+  receiver:
+    build: ./receiver
+    depends_on:
+      - rabbitmq
+    networks:
+      - rabbitnet
+
+networks:
+  rabbitnet:
+    driver: bridge
+
